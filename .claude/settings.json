@@ -10,6 +10,10 @@
 			"Bash(gh pr ready *)",
 			"Bash(gh pr merge *)"
 		],
-		"deny": ["Read(**/.env*)", "Bash(git worktree move *)"]
+		"deny": [
+			"Read(**/.env*)",
+			"Read(!**/.env.example)",
+			"Bash(git worktree move *)"
+		]
 	}
 }

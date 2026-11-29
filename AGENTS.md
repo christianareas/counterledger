@@ -35,9 +35,10 @@ The following sections list this project's main directories and files.
 
 ### Non-User-Facing Files
 
-- `.claude/settings.json`: Makes Claude Code ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. It also blocks Claude Code from reading `.env*` files or moving worktrees.
+- `.claude/settings.json`: Makes Claude Code ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. It also blocks Claude Code from reading `.env*` files other than `.env.example`, or moving worktrees.
 - `.claude/skills/`: Skills for recurring tasks, one folder per skill. See also [Rules and Skills](#rules-and-skills).
 - `.claude/worktrees/`: One worktree per task. Git ignores it.
+- `.env.example`: Every environment variable, with placeholder values. When you create or delete a variable, update it.
 - `next.config.ts`: Sets up only what Next.js doesn't do by default, such as loading Tailwind with `@tailwindcss/turbopack`.
 - `postman/` and `.postman/`: Postman's Git sync writes these.
 
@@ -89,9 +90,9 @@ Skills:
 - Make one logical change at a time, and propose its commit message with it. Give each change its own commit, so its diff is small enough to review quickly and its message describes the whole commit.
 - Stage each change once you've made it, so `git diff --staged` shows exactly what its commit will contain. Before you start a change for a different commit, ask whether to commit the staged one.
 - Run `git commit`, `git push`, and `git merge` from the worktree, without `-C` or `-c`. With Claude, `.claude/settings.json` asks before these commands only in that form.
-- Don't commit debugging code, such as `console.log` calls, or secrets, such as `.env*` files, API keys, or tokens.
+- Don't commit debugging code, such as `console.log` calls, or secrets, such as `.env*` files other than `.env.example`, API keys, or tokens.
 - Write commit messages in the past tense, short and ending with a period, such as "Limited PLAID_ENV to sandbox and production."
-- Don't read `.env*` files. To copy one, ask the user first, and then use `cp`.
+- Don't read `.env*` files, except `.env.example`. To copy one, ask the user first, and then use `cp`.
 - This repository is public. Don't name private repositories or organizations in it, or in issues, PRs, or commits.
 
 ### Write Code
