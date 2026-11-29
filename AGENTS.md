@@ -14,7 +14,7 @@ The following sections list this project's main directories and files.
 
 - `src/app/api/plaid/create-link-token/route.ts`: The route that creates the Link token, which opens Plaid Link.
 - `src/app/api/plaid/exchange-public-token/route.ts`: The route that exchanges the public token for an access token, creates the institution and connection, and then runs the connection's initial sync.
-- `src/app/api/plaid/sync/route.ts`: The route that syncs every connection's accounts and transactions.
+- `src/app/api/plaid/sync/route.ts`: The route that syncs every connection's accounts and transactions on demand.
 - `src/app/api/plaid/webhook/route.ts`: The Plaid webhook endpoint, which verifies each webhook's JWT and then syncs one connection.
 - `src/lib/api/errors.ts`: Reusable functions for handling caught errors.
 - `src/lib/schemas/api.ts`: Zod schemas for API requests and responses.
