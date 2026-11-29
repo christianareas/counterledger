@@ -38,9 +38,7 @@ The following sections list this project's main directories and files.
 - `.claude/settings.json`: Makes Claude Code ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. It also blocks Claude Code from reading `.env*` files or moving worktrees.
 - `.claude/skills/`: Skills for recurring tasks, one folder per skill. See also [Rules and Skills](#rules-and-skills).
 - `.claude/worktrees/`: One worktree per task. Git ignores it.
-- `.github/`: The PR and issue templates.
-- `biome.json`: Biome's settings, for code and config files.
-- `.rumdl.toml`: rumdl's settings, for Markdown files.
+- `next.config.ts`: Sets up only what Next.js doesn't do by default, such as loading Tailwind with `@tailwindcss/turbopack`.
 - `postman/` and `.postman/`: Postman's Git sync writes these.
 
 ## Rules and Skills
