@@ -12,9 +12,9 @@ The following sections list this project's main directories and files.
 
 ### API
 
-- `src/app/api/plaid/create-link-token/route.ts`: Creates the Link token that opens Plaid Link.
-- `src/app/api/plaid/exchange-public-token/route.ts`: Exchanges the public token for an access token, creates the institution and connection, and then runs the connection's initial sync.
-- `src/app/api/plaid/sync/route.ts`: Syncs every connection's accounts and transactions.
+- `src/app/api/plaid/create-link-token/route.ts`: The route that creates the Link token, which opens Plaid Link.
+- `src/app/api/plaid/exchange-public-token/route.ts`: The route that exchanges the public token for an access token, creates the institution and connection, and then runs the connection's initial sync.
+- `src/app/api/plaid/sync/route.ts`: The route that syncs every connection's accounts and transactions.
 - `src/app/api/plaid/webhook/route.ts`: The Plaid webhook endpoint, which verifies each webhook's JWT and then syncs one connection.
 - `src/lib/api/errors.ts`: Reusable functions for handling caught errors.
 - `src/lib/schemas/api.ts`: Zod schemas for API requests and responses.
@@ -22,7 +22,7 @@ The following sections list this project's main directories and files.
 ### Plaid
 
 - `src/lib/plaid/index.ts`: The Plaid client.
-- `src/lib/plaid/adapters.ts`: Maps Plaid fields to schema fields.
+- `src/lib/plaid/adapters.ts`: The functions that map Plaid fields to schema fields.
 - `src/lib/plaid/sync.ts`: The per-connection sync that `sync/route.ts` and `webhook/route.ts` share.
 
 ### Database
@@ -35,12 +35,12 @@ The following sections list this project's main directories and files.
 
 ### Non-User-Facing Files
 
-- `.claude/settings.json`: Makes Claude Code ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. It also blocks Claude Code from reading `.env*` files other than `.env.example`, or moving worktrees.
+- `.claude/settings.json`: Claude Code's project settings, which make it ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. It also blocks Claude Code from reading `.env*` files other than `.env.example`, or moving worktrees.
 - `.claude/skills/`: Skills for recurring tasks, one folder per skill. See also [Rules and Skills](#rules-and-skills).
 - `.claude/worktrees/`: One worktree per task. Git ignores it.
 - `.env.example`: Every environment variable, with placeholder values. When you create or delete a variable, update it.
-- `next.config.ts`: Sets up only what Next.js doesn't do by default, such as loading Tailwind with `@tailwindcss/turbopack`.
-- `postman/` and `.postman/`: Postman's Git sync writes these.
+- `next.config.ts`: Only the settings that Next.js doesn't apply by default, such as loading Tailwind with `@tailwindcss/turbopack`.
+- `postman/` and `.postman/`: The files that Postman's Git sync writes.
 
 ## Rules and Skills
 
