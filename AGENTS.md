@@ -1,10 +1,10 @@
 # Agent Instructions
 
-This project is CounterLedger's source. CounterLedger is a personal-finance dashboard inspired by Mint and Monarch. It aggregates financial data from connected financial institutions into a single view. To learn more, see the [README](README.md).
+This project is CounterLedger's source. CounterLedger is a personal-finance dashboard inspired by Mint and Monarch. It aggregates financial data from connected financial institutions into a single view. Each connection is one [Plaid Item](https://plaid.com/docs/quickstart/glossary/#item), which is a login at one financial institution. To learn more, see the [README](README.md).
 
 It's built with Next.js (App Router), TypeScript, Drizzle, PostgreSQL on Neon, and Plaid (chosen over Teller for its SoFi support).
 
-It's for personal use only, not a multi-user product, but follow best practices anyway. It's local-first, with a hosted path planned for later. A SwiftUI iOS app is a longer-term goal, so keep the API layer clean and well structured.
+It's for personal use only, not a multi-user product, but follow best practices anyway. For example, reuse what the codebase already has, prefer the standard library or the platform to a new dependency, and don't skip validation, error handling, or security. It's local-first, with a hosted path planned for later. A SwiftUI iOS app is a longer-term goal, so keep the API layer clean and well structured.
 
 ## Directories and Files
 
