@@ -39,7 +39,7 @@ The following directories and files define the tables, migrate them, and read an
 - `drizzle/`: Generated migrations.
 - `drizzle.config.ts`: The migration settings.
 
-### Non-User-Facing Files
+### Configuration
 
 The following directories and files set the agent's permissions and skills, hold its worktrees, list the environment variables, adjust Next.js's defaults, and store Postman's collections:
 
