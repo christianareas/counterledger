@@ -44,7 +44,7 @@ The following directories and files define the tables, migrate them, and read an
 The following directories and files set the agent's permissions and skills, hold its worktrees, list the environment variables, adjust Next.js's defaults, and store Postman's collections:
 
 - `.claude/settings.json`: Claude Code's project settings, which make it ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. It also blocks Claude Code from reading `.env*` files other than `.env.example`, or moving worktrees.
-- `.claude/skills/`: Skills for recurring tasks, one folder per skill. See also [Rules and Skills](#rules-and-skills).
+- `.claude/skills/`: Skills for recurring tasks, one folder per skill. To learn more, see [Rules and Skills](#rules-and-skills).
 - `.claude/worktrees/`: One worktree per task. Git ignores it.
 - `.env.example`: Every environment variable, with placeholder values. When you create or delete a variable, update it.
 - `next.config.ts`: Only the settings that Next.js doesn't apply by default, such as loading Tailwind with `@tailwindcss/turbopack`.
