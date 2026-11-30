@@ -30,25 +30,24 @@
 		"db:push": "drizzle-kit push"
 	},
 	"dependencies": {
-		"@neondatabase/serverless": "^1.2.0",
+		"@neondatabase/serverless": "^1.2.2",
 		"drizzle-orm": "^0.45.4",
-		"jose": "^6.2.16",
-		"next": "^16.4.5",
-		"plaid": "^51.0.0",
+		"jose": "^6.2.18",
+		"next": "^16.4.6",
+		"plaid": "^52.0.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-plaid-link": "^5.0.0",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.6",
-		"@tailwindcss/postcss": "^4.3.5",
-		"@types/node": "^26.6.6",
-		"@types/react": "^19.3.0",
+		"@biomejs/biome": "^2.6.9",
+		"@tailwindcss/turbopack": "^4.3.5",
+		"@types/node": "^26.6.11",
+		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
-		"dotenv": "^18.0.9",
 		"drizzle-kit": "^0.31.11",
-		"rumdl": "^0.3.2",
+		"rumdl": "^0.3.10",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^7.0.2"
 	}
