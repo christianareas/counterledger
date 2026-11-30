@@ -12,6 +12,8 @@ The following sections list this project's main directories and files.
 
 ### API
 
+The following files define the API routes, their error responses, and their request and response schemas:
+
 - `src/app/api/plaid/create-link-token/route.ts`: The route that creates the Link token, which opens Plaid Link.
 - `src/app/api/plaid/exchange-public-token/route.ts`: The route that exchanges the public token for an access token, creates the institution and connection, and then runs the connection's initial sync.
 - `src/app/api/plaid/sync/route.ts`: The route that syncs every connection's accounts and transactions on demand.
@@ -21,11 +23,15 @@ The following sections list this project's main directories and files.
 
 ### Plaid
 
+The following files call Plaid and map its data to the schema's shape:
+
 - `src/lib/plaid/index.ts`: The Plaid client.
 - `src/lib/plaid/adapters.ts`: The functions that map Plaid fields to schema fields.
 - `src/lib/plaid/sync.ts`: The per-connection sync that `sync/route.ts` and `webhook/route.ts` share.
 
 ### Database
+
+The following directories and files define the tables, migrate them, and read and write their data:
 
 - `src/lib/db/index.ts`: The Drizzle client.
 - `src/lib/db/schema.ts`: Every table.
@@ -34,6 +40,8 @@ The following sections list this project's main directories and files.
 - `drizzle.config.ts`: The migration settings.
 
 ### Non-User-Facing Files
+
+The following directories and files set the agent's permissions and skills, hold its worktrees, list the environment variables, adjust Next.js's defaults, and store Postman's collections:
 
 - `.claude/settings.json`: Claude Code's project settings, which make it ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. It also blocks Claude Code from reading `.env*` files other than `.env.example`, or moving worktrees.
 - `.claude/skills/`: Skills for recurring tasks, one folder per skill. See also [Rules and Skills](#rules-and-skills).
