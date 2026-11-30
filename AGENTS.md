@@ -29,7 +29,7 @@ The following sections list this project's main directories and files.
 
 - `src/lib/db/index.ts`: The Drizzle client.
 - `src/lib/db/schema.ts`: Every table.
-- `src/lib/db/plaid/sql.ts`: The database operations. It has no Plaid SDK imports, and it accepts already-mapped data.
+- `src/lib/db/plaid/sql.ts`: The database operations.
 - `drizzle/`: Generated migrations.
 - `drizzle.config.ts`: The migration settings.
 
@@ -97,7 +97,7 @@ Skills:
 
 ### Write Code
 
-- Have routes own the Plaid SDK calls, adapters own the field mapping, and `src/lib/db/plaid/sql.ts` own the database operations. Map Plaid data to the schema's shape as soon as a route receives it.
+- Have routes own the Plaid SDK calls, adapters own the field mapping, and `src/lib/db/plaid/sql.ts` own the database operations, so only routes and adapters change if the Plaid SDK does. Map Plaid data to the schema's shape as soon as a route receives it.
 - Keep the initial sync in `exchange-public-token`. Plaid requires it to activate webhooks.
 - Prefer inline, flat code that reads top to bottom over extracted helper functions. For example, webhook verification stays inline in its route.
 - Spell out variable names, and name them for what they represent in the domain, such as `plaidAccount`, not `a`.
