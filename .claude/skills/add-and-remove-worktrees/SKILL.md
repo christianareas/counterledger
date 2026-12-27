@@ -25,7 +25,7 @@ With Claude, you can also call `get_session` with `self`, which must show no `wo
 
 If your session started in a worktree of its own, which has a random name, stop and ask for a new session.
 
-If it prints the task's own worktree, `.claude/worktrees/<number>`, you're resuming the task there. Skip to [Copy `.env.local`](#copy-envlocal), and copy the file from `../../../.env.local`.
+If it prints the task's own worktree, `.claude/worktrees/<number>`, you're resuming the task there. Skip to [Copy `.env.local`](#copy-envlocal).
 
 ### Create the Worktree
 
@@ -55,10 +55,10 @@ git worktree add --no-track -b <issue-number>-<short-name> .claude/worktrees/<is
 
 ### Copy `.env.local`
 
-If the worktree already has a `.env.local`, skip this step. Otherwise, ask the user for permission to copy it, and show them the command. Once they agree, copy the file without reading it. If you can't run the copy, ask the user to run it. With Claude, `.worktreeinclude` doesn't help, because it applies only to worktrees Claude creates.
+If the worktree already has a `.env.local`, skip this step. Otherwise, give the user this command to run, and don't copy the file yourself. Replace `<main-checkout>` with the main checkout's absolute path, so the command works from any directory. With Claude, `.claude/settings.json` blocks the copy, and `.worktreeinclude` doesn't help, because it applies only to worktrees Claude creates.
 
 ```bash
-cp .env.local .claude/worktrees/<number>/.env.local
+cp <main-checkout>/.env.local <main-checkout>/.claude/worktrees/<number>/.env.local
 ```
 
 ### Change to the Worktree

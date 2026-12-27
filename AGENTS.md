@@ -190,7 +190,7 @@ Don't document something that's documented elsewhere. Link to it instead. For ex
 - Don't commit or push unless asked. Each set of changes needs its own go-ahead. Humans ask for a change and then review the diff, and there's no diff to review once it's committed.
 - Run `git commit`, `git push`, and `git merge` from the worktree, without `-C` or `-c`. With Claude, `.claude/settings.json` asks before these commands only in that form.
 - Don't commit debugging code, such as `console.log` calls, or secrets, such as `.env*` files other than `.env.example`, API keys, or tokens.
-- Don't read `.env*` files, except `.env.example`. To copy one, ask the user first, and then use `cp`.
+- Don't read `.env*` files, except `.env.example`. To copy one, give the user the `cp` command to run.
 - This repository is public. Don't name private repositories or organizations in it, or in issues, PRs, or commits.
 
 ### Open and Merge Pull Requests
