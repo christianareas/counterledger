@@ -2,13 +2,17 @@
 // Dependencies.
 // --------------------------------------------------------------------------------
 
+import { existsSync } from "node:fs"
 import { defineConfig } from "drizzle-kit"
 
 // --------------------------------------------------------------------------------
 // Environment variables.
 // --------------------------------------------------------------------------------
 
-process.loadEnvFile(".env.local")
+const environmentFile = ".env.local"
+if (existsSync(environmentFile)) {
+	process.loadEnvFile(environmentFile)
+}
 
 // --------------------------------------------------------------------------------
 // Database URL.
