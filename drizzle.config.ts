@@ -2,14 +2,17 @@
 // Dependencies.
 // --------------------------------------------------------------------------------
 
-import { config } from "dotenv"
+import { existsSync } from "node:fs"
 import { defineConfig } from "drizzle-kit"
 
 // --------------------------------------------------------------------------------
 // Environment variables.
 // --------------------------------------------------------------------------------
 
-config({ path: ".env.local" })
+const environmentFile = ".env.local"
+if (existsSync(environmentFile)) {
+	process.loadEnvFile(environmentFile)
+}
 
 // --------------------------------------------------------------------------------
 // Database URL.
