@@ -1,6 +1,6 @@
 # Agent Instructions
 
-This project is CounterLedger's source. CounterLedger is a personal-finance dashboard inspired by Mint and Monarch. It aggregates financial data from connected financial institutions into a single view. Each connection is one [Plaid Item](https://plaid.com/docs/quickstart/glossary/#item), which is a login to one financial institution.
+This project is CounterLedger's source. CounterLedger is a personal-finance dashboard inspired by Mint and Monarch. It aggregates financial data from connected financial institutions into a single view. Each connection is one [Plaid Item](https://plaid.com/docs/quickstart/glossary/#item).
 
 To learn more, see the [README](README.md).
 
@@ -14,19 +14,19 @@ It's built with:
 
 It's for personal use only, not a multi-user product, but follow best practices anyway. For example:
 
-- Reuse what the codebase already has,
-- Prefer the standard library or the platform to a new dependency,
-- and don't skip validation, error handling, or security.
+- Reuse what the codebase already has.
+- Prefer the standard library or the platform to a new dependency.
+- Don't skip validation, error handling, or security.
 
-It's local-first, with a hosted path planned for later. A SwiftUI iOS app is a longer-term goal, so keep the API layer clean and well structured.
+It's local-first and deployed to Vercel. A SwiftUI iOS app is a longer-term goal, so keep the API layer clean and well structured.
 
 ## Directories and Files
 
-The following sections list this project's main directories and files.
+The following sections list this project's main directories and files. The API and database are separate concerns, and the adapters map data from one to the other.
 
 ### API
 
-The following files define the API routes, their error responses, and their request and response schemas:
+The following files define the API routes, the Plaid client and sync they use, their error responses, and their request and response schemas:
 
 - `src/app/api/plaid/create-link-token/route.ts`:
   The route that creates the Link token, which opens Plaid Link.
@@ -38,61 +38,47 @@ The following files define the API routes, their error responses, and their requ
   The route that syncs every connection's accounts and transactions on demand.
 
 - `src/app/api/plaid/webhook/route.ts`:
-  The Plaid webhook endpoint, which verifies each webhook's JWT and syncs one connection.
-
-- `src/lib/api/errors.ts`:
-  The reusable functions to handle caught errors.
-
-- `src/lib/schemas/api.ts`:
-  The Zod schemas for API requests and responses.
-
-### Plaid
-
-The following files call Plaid and map its data to the schema's shape:
+  The route that verifies each webhook's JWT and syncs one connection.
 
 - `src/lib/plaid/index.ts`:
   The Plaid client.
 
-- `src/lib/plaid/adapters.ts`:
-  The functions that map Plaid fields to schema fields.
-
 - `src/lib/plaid/sync.ts`:
-  The per-connection sync that `sync/route.ts` and `webhook/route.ts` share.
+  The per-connection sync that `exchange-public-token/route.ts`, `sync/route.ts`, and `webhook/route.ts` share.
+
+- `src/lib/api/errors.ts`:
+  The reusable functions that handle caught errors.
+
+- `src/lib/schemas/api.ts`:
+  The Zod schemas for API requests and responses.
+
+### Adapters
+
+The `src/lib/plaid/adapters.ts` file maps Plaid fields to database fields.
 
 ### Database
 
-The following directories and files define the tables, migrate them, and read and write their data:
+The following files define the Drizzle client, database schema, and database operations, respectively:
 
-- `src/lib/db/index.ts`:
-  The Drizzle client.
-
-- `src/lib/db/schema.ts`:
-  Every table.
-
-- `src/lib/db/plaid/sql.ts`:
-  The database operations.
-
-- `drizzle/`:
-  Generated migrations.
-
-- `drizzle.config.ts`:
-  The migration settings.
+- `src/lib/db/index.ts`
+- `src/lib/db/schema.ts`
+- `src/lib/db/plaid/sql.ts`
 
 ### Configuration
 
-The following directories and files set the agent's permissions and skills, hold its worktrees, list the environment variables, adjust Next.js's defaults, and store Postman's collections:
+The following directories and files set the agent's permissions and skills, hold its worktrees, list the environment variables, adjust Next.js's defaults, and store Postman's files:
 
 - `.claude/settings.json`:
-  Claude Code's project settings, which make it ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. It also blocks Claude Code from reading `.env*` files other than `.env.example`, or moving worktrees.
+  Claude Code's project settings, which make it ask before it copies `.env*` files, commits, pushes, merges, opens a PR, or marks one ready. They also block Claude Code from reading `.env*` files (other than `.env.example`) or moving worktrees.
 
 - `.claude/skills/`:
   Skills for recurring tasks, one folder per skill. To learn more, see [Rules and Skills](#rules-and-skills).
 
 - `.claude/worktrees/`:
-  One worktree per task. Git ignores it.
+  One worktree per task. Git ignores `.claude/worktrees/`.
 
 - `.env.example`:
-  Every environment variable, with placeholder values. When you create or delete a variable, update it.
+  Every environment variable, with placeholder values. When you create, update, or delete a variable, update `.env.example` to match.
 
 - `next.config.ts`:
   Only the settings that Next.js doesn't apply by default, such as loading Tailwind with `@tailwindcss/turbopack`.
@@ -102,16 +88,16 @@ The following directories and files set the agent's permissions and skills, hold
 
 ## Rules and Skills
 
-A rule is a constraint or convention you should always follow. A skill is a procedure (or set of procedures) that may also include scripts and resources. To learn more, see:
+A rule is a constraint or convention you should always follow. A skill is a procedure, or set of procedures, that may also include scripts and resources. To learn more, see:
 
-- [Steering Claude Code: When to use `CLAUDE.md`, skills, hooks, and subagents](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more)
+- [Steering Claude Code: When to Use `CLAUDE.md`, Skills, Hooks, and Subagents](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more)
 - [Agent Skills](https://agentskills.io)
 
-For this project, rules belong in this file (`AGENTS.md`), and skills belong in `.claude/skills/`. If a rule increases in scope (for example, from one step to several, or from a concise sentence to a convoluted one—or a paragraph), consider promoting it to a skill. Propose any such change to a human for approval.
+For this project, rules belong in this file (`AGENTS.md`). And skills belong in `.claude/skills/`. If a rule increases in scope (for example, from one step to several, or from a concise sentence to a convoluted one -- or a paragraph), consider migrating it to a skill. Propose any such change to a human for approval.
 
 Rules and skills are listed in the following sections, organized by the type of task. If you add a new rule or skill, follow this project's patterns.
 
-Write rules and skills so any agent can follow them, and address the agent as "you." Give the generic steps, such as changing to a directory. When a Claude tool helps, mention it after the generic step, with a lead-in such as "For example, Claude can" or "With Claude, you can also." `.claude/settings.json` works only in Claude Code, so don't rely on it alone.
+Write rules and skills so any agent can follow them, and address the agent as "you." Give the generic steps, such as changing to a directory. When a Claude tool helps, mention it after the generic step, with a lead-in such as "For example, Claude can...” or "With Claude, you can also...” `.claude/settings.json` works only in Claude Code, so don't rely on it alone.
 
 Don't document something that's documented elsewhere. Link to it instead. For example, don't document how to use [Drizzle's transactions](https://orm.drizzle.team/docs/transactions). However, you can add further guidance. For example, you can say to name the transaction variable `tx` and why.
 
