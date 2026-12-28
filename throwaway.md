@@ -1,6 +1,6 @@
 # Throwaway
 
-This line has a bare URL: https://example.com
+This line has a bare URL: <https://example.com>
 
 | A | B |
 | --- | --- |

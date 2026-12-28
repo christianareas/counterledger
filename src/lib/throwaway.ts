@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto"
 export const throwaway = z.string().parse(randomUUID())
 
 export function isPending(status: string) {
-	return status == "pending"
+	return status === "pending"
 }
 
 export function isPosted(status: string) {
