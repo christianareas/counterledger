@@ -154,6 +154,7 @@ Don't document something that's documented elsewhere. Link to it instead. For ex
 ### Manage Dependencies
 
 - Use npm. #11 tracks whether to change package managers.
+- To update dependencies or work on a Dependabot PR, use the [`update-dependencies`](.claude/skills/update-dependencies/SKILL.md) skill.
 - Before you adopt a dependency, explain the trade-offs and ask.
 - Write every `package.json` dependency as `^<full version>`, such as `"jose": "^6.2.15"`, not `^6` or an exact pin.
 
@@ -164,7 +165,7 @@ Don't document something that's documented elsewhere. Link to it instead. For ex
 
 ### Name Things
 
-- Use CMoS (18th edition) title case and Merriam-Webster for headings, issue and PR titles, statuses, and workflow names. For example, write "To Do" and "Auto-Add".
+- Use CMoS (18th edition) title case and Merriam-Webster for headings, issue and PR titles, statuses, and workflow names. For example, write "To Do" and "Auto-Add". Dependabot PRs are the exception. Their titles use `chore(deps): bump …`, as the `update-dependencies` skill describes.
 
 ### Run the Development Server
 
