@@ -76,7 +76,7 @@ Run each script with `npm run <script>`.
 
 | Script                   | What It Does |
 | ------------------------ | ------------ |
-| `type-check`             | Type-checks the project with TypeScript, without emitting files. |
+| `type-check`             | Generates Next.js's types, and then type-checks the project with TypeScript, without emitting files. |
 | `lint:all`               | Runs `lint:markdown` and, if it passes, `lint:code`. |
 | `lint:all:write`         | Runs `lint:markdown:write` and, if it passes, `lint:code:write`. |
 | `lint:code`              | Checks the formatting, lint rules, and import order of code and config files with Biome. |
