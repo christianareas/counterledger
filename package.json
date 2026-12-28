@@ -13,7 +13,7 @@
 		"dev:tunnel": "ngrok http 3200",
 		"build": "next build",
 		"start": "next start",
-		"typecheck": "tsc --noEmit",
+		"type-check": "next typegen && tsc --noEmit",
 		"lint:all": "npm run lint:markdown && npm run lint:code",
 		"lint:all:write": "npm run lint:markdown:write && npm run lint:code:write",
 		"lint:code": "biome check",

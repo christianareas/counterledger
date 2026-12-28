@@ -176,8 +176,8 @@ Don't document something that's documented elsewhere. Link to it instead. For ex
 ### Lint and Validate
 
 - If you edit Markdown, run `npm run lint:markdown`.
-- If you edit code or config files, run `npm run lint:code`. If you edit `.ts` or `.tsx` files, also run `npm run typecheck`.
-- Before you open a PR or push, run `npm run typecheck`, `npm run lint:all`, and `npm run build`.
+- If you edit code or config files, run `npm run lint:code`. If you edit `.ts` or `.tsx` files, also run `npm run type-check`.
+- Before you open a PR or push, run `npm run type-check`, `npm run lint:all`, and `npm run build`.
 - Biome is the only code linter. Don't add ESLint back, or turn on Biome's YAML or Markdown handling, without asking. Biome's Markdown formatter rewrites rumdl's tables.
 - Biome skips the files the repository's `.gitignore` lists, but not the ones a global excludes file lists. List a tool's local files, such as `.claude/settings.local.json`, in `.gitignore`, or Biome lints them.
 - Add each new linter to `lint:all`.
@@ -190,13 +190,14 @@ Don't document something that's documented elsewhere. Link to it instead. For ex
 - Don't commit or push unless asked. Each set of changes needs its own go-ahead. Humans ask for a change and then review the diff, and there's no diff to review once it's committed.
 - Run `git commit`, `git push`, and `git merge` from the worktree, without `-C` or `-c`. With Claude, `.claude/settings.json` asks before these commands only in that form.
 - Don't commit debugging code, such as `console.log` calls, or secrets, such as `.env*` files other than `.env.example`, API keys, or tokens.
-- Don't read `.env*` files, except `.env.example`. To copy one, ask the user first, and then use `cp`.
+- Don't read `.env*` files, except `.env.example`. To copy one, give the user the `cp` command to run.
 - This repository is public. Don't name private repositories or organizations in it, or in issues, PRs, or commits.
 
 ### Open and Merge Pull Requests
 
 - To push a task's branch and open its PR, or to mark a draft ready for review and move its issue to In Review, use the [`open-pull-requests`](.claude/skills/open-pull-requests/SKILL.md) skill. Open the PR as a draft unless the user asks otherwise, and push, open, or mark it ready only when the user says to.
 - When a PR is ready for review, say so. Don't say it needs the owner's approval, because GitHub doesn't let anyone approve their own PR.
+- When you resolve a review conversation, leave a reply that explains why. For example, name the commit that fixed the problem, or say why you didn't fix it.
 - Merge only when the user says to, using the `add-and-remove-worktrees` skill. `main` requires one approval as a deliberate self-review checkpoint, so don't suggest dropping it.
 
 ## Accepted Risks
