@@ -1,4 +1,4 @@
-{
+{ "nope": true,
 	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
 	"assist": {
 		"actions": {

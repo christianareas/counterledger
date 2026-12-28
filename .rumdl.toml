@@ -45,3 +45,4 @@ style = "aligned"
 ".github/pull_request_template.md" = ["first-line-heading"] # https://rumdl.dev/md041/
 
 # --------------------------------------------------------------------------------
+nope = [
