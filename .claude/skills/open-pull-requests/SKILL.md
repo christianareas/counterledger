@@ -14,7 +14,7 @@ Push, open the PR, and mark it ready only when the user says to. Run these steps
 ### Run the Checks
 
 ```bash
-npm run typecheck
+npm run type-check
 npm run lint:all
 npm run build
 ```

@@ -176,8 +176,8 @@ Don't document something that's documented elsewhere. Link to it instead. For ex
 ### Lint and Validate
 
 - If you edit Markdown, run `npm run lint:markdown`.
-- If you edit code or config files, run `npm run lint:code`. If you edit `.ts` or `.tsx` files, also run `npm run typecheck`.
-- Before you open a PR or push, run `npm run typecheck`, `npm run lint:all`, and `npm run build`.
+- If you edit code or config files, run `npm run lint:code`. If you edit `.ts` or `.tsx` files, also run `npm run type-check`.
+- Before you open a PR or push, run `npm run type-check`, `npm run lint:all`, and `npm run build`.
 - Biome is the only code linter. Don't add ESLint back, or turn on Biome's YAML or Markdown handling, without asking. Biome's Markdown formatter rewrites rumdl's tables.
 - Biome skips the files the repository's `.gitignore` lists, but not the ones a global excludes file lists. List a tool's local files, such as `.claude/settings.local.json`, in `.gitignore`, or Biome lints them.
 - Add each new linter to `lint:all`.
