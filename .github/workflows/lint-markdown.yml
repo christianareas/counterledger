@@ -18,6 +18,8 @@ on:
       - .github/workflows/lint-markdown.yml
       - .gitignore
       - .rumdl.toml
+      - package-lock.json
+      - package.json
   workflow_dispatch:
 
 permissions:
