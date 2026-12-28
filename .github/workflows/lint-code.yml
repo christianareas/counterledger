@@ -69,4 +69,15 @@ jobs:
                 -reporter=github-pr-review \
                 -filter-mode=added
 
+      - name: 6. Run Biome's formatter.
+        env:
+          REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx biome format --write --skip-parse-errors
+          git diff \
+            | reviewdog -f=diff \
+                -name="biome-format" \
+                -reporter=github-pr-review \
+                -filter-mode=added
+
 # --------------------------------------------------------------------------------

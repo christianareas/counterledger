@@ -53,8 +53,9 @@ jobs:
       - name: 5. Run rumdl.
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
-          npx rumdl check --color never \
+          npx rumdl check --color never --fail-on never \
             | reviewdog -efm="%f:%l:%c: %m" \
                 -name="rumdl" \
                 -reporter=github-pr-review \
