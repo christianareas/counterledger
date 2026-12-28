@@ -37,7 +37,10 @@
 			"nursery": {
 				"useTailwindSortedClasses": "error"
 			},
-			"preset": "recommended"
+			"preset": "recommended",
+			"style": {
+				"noDefaultExport": "error"
+			}
 		}
 	},
 	"vcs": {
