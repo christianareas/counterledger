@@ -197,6 +197,7 @@ Don't document something that's documented elsewhere. Link to it instead. For ex
 
 - To push a task's branch and open its PR, or to mark a draft ready for review and move its issue to In Review, use the [`open-pull-requests`](.claude/skills/open-pull-requests/SKILL.md) skill. Open the PR as a draft unless the user asks otherwise, and push, open, or mark it ready only when the user says to.
 - When a PR is ready for review, say so. Don't say it needs the owner's approval, because GitHub doesn't let anyone approve their own PR.
+- When you resolve a review conversation, leave a reply that explains why. For example, name the commit that fixed the problem, or say why you didn't fix it.
 - Merge only when the user says to, using the `add-and-remove-worktrees` skill. `main` requires one approval as a deliberate self-review checkpoint, so don't suggest dropping it.
 
 ## Accepted Risks
