@@ -27,7 +27,6 @@ on:
       - "!drizzle/**"
       - .github/workflows/lint-code.yml
       - .gitignore
-  workflow_dispatch:
 
 permissions:
   contents: read
