@@ -1,0 +1,52 @@
+# --------------------------------------------------------------------------------
+# Dependabot.
+# --------------------------------------------------------------------------------
+
+version: 2
+
+# --------------------------------------------------------------------------------
+# Updates.
+# --------------------------------------------------------------------------------
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "America/Los_Angeles"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "dependencies"
+    assignees:
+      - "christianareas"
+    groups:
+      github-actions:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "America/Los_Angeles"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "dependencies"
+    assignees:
+      - "christianareas"
+    groups:
+      npm-dependencies:
+        update-types:
+          - "minor"
+          - "patch"
+
+# --------------------------------------------------------------------------------
